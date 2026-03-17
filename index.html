@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Verse | Welcome Hero</title>
+    <link rel="stylesheet" href="mervin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+   <!-- Idagdag ito SA TAAS ng closing </body> tag -->
+<!-- Minimizable Music Player -->
+<div class="minimizable-player" id="musicPlayer">
+    <!-- Minimized State (Small Control Bar) -->
+    <div class="minimized-player">
+        <button class="minimize-btn" id="minimizeBtn" title="Maximize">
+            <i class="fas fa-chevron-up"></i>
+        </button>
+        <div class="mini-visualizer" id="miniVisualizer"></div>
+        <button class="mini-play-btn" id="miniPlayBtn">
+            <i class="fas fa-play" id="miniPlayIcon"></i>
+        </button>
+        <div class="mini-title" id="miniTitle">No Music</div>
+        <button class="mini-load-btn" id="miniLoadBtn" title="Load Music">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+    
+    <!-- Expanded State (Full Player) -->
+    <div class="expanded-player">
+        <button class="expand-btn" id="expandBtn" title="Minimize">
+            <i class="fas fa-chevron-down"></i>
+        </button>
+        
+        <!-- Spectrum Container -->
+        <div class="player-spectrum" id="playerSpectrum"></div>
+        
+        <!-- Player Card -->
+        <div class="player-card">
+            <button class="player-load-btn" id="playerLoadBtn" title="Load Music">
+                <i class="fas fa-folder-open"></i>
+            </button>
+            
+            <div class="player-title-container">
+                <div class="player-title-text paused-text" id="playerSongTitle">Load Music...</div>
+            </div>
+            
+            <div class="player-disc-wrapper paused" id="playerDisc">
+                <div class="player-disc-container">
+                    <i class="fas fa-music player-default-art"></i>
+                </div>
+            </div>
+            
+            <div class="player-controls">
+                <div class="player-timeline">
+                    <span id="playerCurrTime">00:00</span>
+                    <div class="player-progress-bg" id="playerProgressBarBg">
+                        <div class="player-progress-fill" id="playerProgressFill"></div>
+                    </div>
+                    <span id="playerTotalTime">00:00</span>
+                </div>
+                
+                <div class="player-btn-row">
+                    <button class="player-btn" id="playerPrevBtn">
+                        <i class="fas fa-backward-step"></i>
+                    </button>
+                    <button class="player-play-btn" id="playerPlayBtn">
+                        <i class="fas fa-play" id="playerPlayIcon"></i>
+                    </button>
+                    <button class="player-btn" id="playerNextBtn">
+                        <i class="fas fa-forward-step"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden Input for Music Files -->
+<input type="file" id="playerFileInput" multiple accept="audio/*" style="display: none;">
+<audio id="playerAudio"></audio>
+<audio id="playerAudio" autoplay muted></audio>
+   
+    <!-- Navigation Bar -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-spider"></i>
+                <span>SPIDER-MATH VERSE</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+                <li><a href="#login" class="nav-link">Login</a></li>
+            </ul>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Welcome Section (Page 1) -->
+    <section id="home" class="welcome-section">
+        <div class="welcome-overlay">
+            <div class="spider-logo">
+                <div class="web-line"></div>
+                <div class="web-line"></div>
+                <div class="web-line"></div>
+                <div class="web-line"></div>
+                <i class="fas fa-spider spider-icon"></i>
+            </div>
+            <h1 class="welcome-title">WELCOME, <span class="hero-text">MATH HERO</span></h1>
+            <p class="welcome-subtitle">Enter the Spider-Math Verse and discover amazing adventures</p>
+            
+            <div class="scroll-indicator">
+                <p>Scroll to explore</p>
+                <div class="mouse">
+                    <div class="wheel"></div>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+        
+        <!-- Animated Web Background -->
+        <div class="web-background">
+            <div class="web-line animated"></div>
+            <div class="web-line animated"></div>
+            <div class="web-line animated"></div>
+            <div class="web-line animated"></div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Page 2) -->
+    <section class="gallery-section">
+        <button class="btn-17 gallery-btn" onclick="window.location.href='developer.html'">
+            <span class="text-container">
+                <span class="text">Developers</span>
+            </span>
+        </button>
+    </section>
+
+    <!-- Login/Signup Section (Page 3) -->
+    <section id="login" class="login-section">
+        <div class="auth-container">
+            <!-- Logged In State (Hidden by default) -->
+            <div class="logged-in-container" id="loggedInContainer" style="display: none;">
+                <div class="login-success-box">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Welcome Back, <span class="logged-username" id="loggedUsername">Hero</span>!</h2>
+                    <p>You're already logged in to the Spider-Verse</p>
+                    <div class="logged-in-buttons">
+                        <a href="spidermath-game.html" class="login-btn" id="goToGameLink" style="text-decoration: none;" onclick="goToGame(event)">
+                            <i class="fas fa-play"></i>
+                            <span>Go to Game</span>
+                        </a>
+                        <button class="logout-btn" onclick="handleHomeLogout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Login/Signup Forms (Shown by default) -->
+            <div id="authFormsContainer">
+            <!-- Auth Wrapper with Toggle -->
+            <div class="auth-wrapper">
+                <!-- Toggle Buttons -->
+                <div class="auth-toggle">
+                    <button class="toggle-btn active" data-form="login" onclick="switchForm('login')">
+                        <span>LOGIN</span>
+                    </button>
+                    <button class="toggle-btn" data-form="signup" onclick="switchForm('signup')">
+                        <span>SIGNUP</span>
+                    </button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <div class="auth-form active" id="loginForm">
+                    <div class="form-header">
+                        <div class="form-logo">
+                            <i class="fas fa-spider"></i>
+                        </div>
+                        <h2>WEB ACCESS <span>PORTAL</span></h2>
+                        <p>Enter your credentials to access the Spider-Verse</p>
+                    </div>
+                    
+                    <form class="form-content" id="loginFormEl" onsubmit="handleSignIn(event)">
+                        <div id="loginError" class="form-alert form-alert-error" style="display:none;"></div>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="Username / Hero Alias" id="loginUsername" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="Secret Password" id="loginPassword" required>
+                            <button type="button" class="show-password" onclick="togglePassword('loginPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox">
+                                <input type="checkbox" id="rememberMe">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="#" class="forgot-link" onclick="openForgotPasswordModal(event)">Forgot password?</a>
+                        </div>
+                        
+                        <button type="submit" class="login-btn" id="loginSubmitBtn">
+                            <span>Log in Hero!</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        
+                        <div class="divider">
+                            <span>OR</span>
+                        </div>
+                        
+                        <button type="button" class="guest-btn" onclick="continueGuest()">
+                            <i class="fas fa-user-secret"></i>
+                            <span>Continue as Guest</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- SIGNUP FORM -->
+                <div class="auth-form" id="signupForm">
+                    <div class="form-header">
+                        <div class="form-logo">
+                            <i class="fas fa-spider"></i>
+                        </div>
+                        <h2>JOIN THE <span>SPIDER-VERSE</span></h2>
+                        <p>Create your hero account and start your journey</p>
+                    </div>
+                    
+                    <form class="form-content" id="signupFormEl" onsubmit="handleSignUp(event)">
+                        <div id="signupError"   class="form-alert form-alert-error"   style="display:none;"></div>
+                        <div id="signupSuccess" class="form-alert form-alert-success" style="display:none;"></div>
+                        <div class="input-group">
+                            <i class="fas fa-shield"></i>
+                            <input type="text" placeholder="Hero Alias (Username)" id="signupUsername" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="Hero Email" id="signupEmail" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="Create Password (min 6 chars)" id="signupPassword" required>
+                            <button type="button" class="show-password" onclick="togglePassword('signupPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="Confirm Password" id="confirmPassword" required>
+                            <button type="button" class="show-password" onclick="togglePassword('confirmPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox">
+                                <input type="checkbox" id="agreedTerms" required>
+                                <span>I agree to Spider-Verse Terms & Conditions</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="signup-btn" id="signupSubmitBtn">
+                            <span>Create Hero Account</span>
+                            <i class="fas fa-bolt"></i>
+                        </button>
+
+                        <p class="switch-text">Already a hero? <a href="#" class="switch-link" onclick="switchForm('login')">Log in here</a></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Forgot Password Modal -->
+            <div class="modal" id="forgotPasswordModal">
+                <div class="modal-content">
+                    <button class="modal-close" onclick="closeForgotPasswordModal()">&times;</button>
+                    
+                    <div class="modal-header">
+                        <h2>Reset Password 🔑</h2>
+                        <p>Answer your security question to reset your password</p>
+                    </div>
+
+                    <form id="forgotPasswordForm" onsubmit="handleForgotPassword(event)">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="Enter your username" id="forgotUsername" required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-question-circle"></i>
+                            <input type="text" placeholder="Security question will appear here" id="forgotSecurityQuestion" readonly>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-shield"></i>
+                            <input type="text" placeholder="Answer your security question" id="forgotSecurityAnswer" required>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="New Password" id="forgotNewPassword" required>
+                            <button type="button" class="show-password" onclick="togglePassword('forgotNewPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="Confirm New Password" id="forgotConfirmPassword" required>
+                            <button type="button" class="show-password" onclick="togglePassword('forgotConfirmPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <button type="submit" class="reset-password-btn">
+                            <span>Reset Password</span>
+                            <i class="fas fa-check"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>With great power comes great responsibility. &copy; 2023 Spider-Math Verse</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1"><i class="fab fa-youtube"></i></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+ 
+    <style>
+        .form-alert { border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:.88rem; font-weight:500; line-height:1.4; }
+        .form-alert-error   { background:rgba(220,38,38,.15); border:1px solid #dc2626; color:#fca5a5; }
+        .form-alert-success { background:rgba(22,163,74,.15);  border:1px solid #16a34a; color:#86efac; }
+        .btn-loading { opacity:.65; pointer-events:none; }
+    </style>
+
+    <script>
+   
+    function svAlert(id, msg, type) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'form-alert form-alert-' + type;
+        el.style.display = 'block';
+    }
+    function svClear(id) { const el=document.getElementById(id); if(el) el.style.display='none'; }
+    function svLoad(id, on) { const b=document.getElementById(id); if(b){ b.classList.toggle('btn-loading',on); b.disabled=on; } }
+
+    function goToGame(e) {
+        if (e) e.preventDefault();
+        const hero = localStorage.getItem('sv_hero');
+        if (hero && !localStorage.getItem('currentUser')) {
+            localStorage.setItem('currentUser', hero);
+            localStorage.setItem('sessionType', 'user');
+            localStorage.setItem('sessionStart', String(Date.now()));
+        }
+        window.location.assign('spidermath-game.html');
+    }
+
+   
+    document.addEventListener('DOMContentLoaded', function() {
+        const gameLink = document.getElementById('goToGameLink');
+        if (gameLink) {
+            gameLink.addEventListener('click', function(e) {
+                goToGame(e);
+            });
+        }
+    });
+
+    async function postAuth(data) {
+        const res  = await fetch('Auth.php', { method:'POST', body: new URLSearchParams(data) });
+        const text = await res.text();
+        try { return JSON.parse(text); }
+        catch(_) { console.error('PHP raw output:', text); throw new Error('Server returned non-JSON. Check PHP/DB setup.'); }
+    }
+
+   
+    async function handleSignIn(e) {
+        e.preventDefault();
+        svClear('loginError');
+        const identifier  = document.getElementById('loginUsername').value.trim();
+        const password    = document.getElementById('loginPassword').value;
+        const remember_me = document.getElementById('rememberMe').checked ? '1' : '0';
+
+        if (!identifier || !password) { svAlert('loginError', 'Please fill in all fields.', 'error'); return; }
+        svLoad('loginSubmitBtn', true);
+
+        try {
+            const data = await postAuth({ action:'signIn', identifier, password, remember_me });
+            if (data.success) {
+               
+                localStorage.setItem('sv_hero',     data.user.username);
+                localStorage.setItem('sv_user_id',  data.user.id);
+                localStorage.setItem('sv_email',    data.user.email);
+                localStorage.setItem('sv_token',    'session');
+                localStorage.setItem('currentUser', data.user.username);
+                localStorage.setItem('sessionType', 'user');
+                localStorage.setItem('sessionStart', String(Date.now()));
+                localStorage.removeItem('sv_guest');
+                window.location.href = data.redirect || 'spidermath-game.html';
+            } else {
+                svAlert('loginError', data.message || 'Login failed.', 'error');
+            }
+        } catch(err) {
+            svAlert('loginError', err.message || 'Cannot reach server. Is XAMPP running?', 'error');
+        } finally { svLoad('loginSubmitBtn', false); }
+    }
+
+    async function handleSignUp(e) {
+        e.preventDefault();
+        svClear('signupError'); svClear('signupSuccess');
+        const username         = document.getElementById('signupUsername').value.trim();
+        const email            = document.getElementById('signupEmail').value.trim();
+        const password         = document.getElementById('signupPassword').value;
+        const confirm_password = document.getElementById('confirmPassword').value;
+        const agreed_terms     = document.getElementById('agreedTerms').checked ? '1' : '0';
+
+        if (!username || !email || !password)  { svAlert('signupError', 'Please fill in all fields.', 'error'); return; }
+        if (password.length < 6)               { svAlert('signupError', 'Password must be at least 6 characters.', 'error'); return; }
+        if (password !== confirm_password)     { svAlert('signupError', 'Passwords do not match.', 'error'); return; }
+        if (agreed_terms !== '1')              { svAlert('signupError', 'You must agree to the Terms & Conditions.', 'error'); return; }
+
+        svLoad('signupSubmitBtn', true);
+
+        try {
+            const data = await postAuth({ action:'signUp', username, email, password, confirm_password, agreed_terms });
+            if (data.success) {
+                svAlert('signupSuccess', '✅ Account created successfully! Redirecting to login...', 'success');
+                document.getElementById('signupFormEl').reset();
+                setTimeout(() => { 
+                    switchForm('login');
+                    svClear('signupSuccess');
+                }, 2000);
+            } else {
+                svAlert('signupError', data.message || 'Registration failed.', 'error');
+            }
+        } catch(err) {
+            svAlert('signupError', err.message || 'Cannot reach server. Is XAMPP running?', 'error');
+        } finally { svLoad('signupSubmitBtn', false); }
+    }
+
+    function continueGuest() {
+        const guestName = 'Guest_' + Math.random().toString(36).substr(2,6).toUpperCase();
+        localStorage.setItem('sv_hero',  guestName);
+        localStorage.setItem('sv_token', 'guest');
+        localStorage.setItem('sv_guest', '1');
+        localStorage.setItem('currentUser', guestName);
+        localStorage.setItem('sessionType', 'guest');
+        localStorage.setItem('sessionStart', String(Date.now()));
+        window.location.href = 'spidermath-game.html';
+    }
+
+    async function handleHomeLogout() {
+        try { await postAuth({ action: 'logout' }); } catch(_) {}
+        localStorage.removeItem('sv_hero');
+        localStorage.removeItem('sv_user_id');
+        localStorage.removeItem('sv_email');
+        localStorage.removeItem('sv_token');
+        localStorage.removeItem('sv_guest');
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('sessionType');
+        localStorage.removeItem('sessionStart');
+        document.getElementById('loggedInContainer').style.display  = 'none';
+        document.getElementById('authFormsContainer').style.display = 'block';
+    }
+
+    (function() {
+        const hero  = localStorage.getItem('sv_hero');
+        const token = localStorage.getItem('sv_token');
+        if (hero && token) {
+            localStorage.setItem('currentUser', hero);
+            localStorage.setItem('sessionType', token === 'guest' ? 'guest' : 'user');
+            if (!localStorage.getItem('sessionStart')) {
+                localStorage.setItem('sessionStart', String(Date.now()));
+            }
+            const ac = document.getElementById('authFormsContainer');
+            const lc = document.getElementById('loggedInContainer');
+            if (ac) ac.style.display = 'none';
+            if (lc) lc.style.display = 'block';
+            const u = document.getElementById('loggedUsername');
+            if (u) u.textContent = hero;
+        }
+    })();
+    </script>
+</body>
+</html>
